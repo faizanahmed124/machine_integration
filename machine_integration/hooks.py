@@ -8,6 +8,20 @@ app_license = "mit"
 # Apps
 # ------------------
 
+
+scheduler_events = {
+    "cron": {
+        "*/10 * * * *": [
+            "machine_integration.machine.fetch_logs.fetch_data"
+        ]
+    }
+}
+scheduler_events = {
+    "hourly": [
+        "machine_integration.biometric.attendance_logic.mark_attendance_from_checkins"
+    ]
+}
+
 # required_apps = []
 
 # Each item in the list will be shown as an app in the apps page
