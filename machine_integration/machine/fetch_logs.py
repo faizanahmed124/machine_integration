@@ -212,7 +212,7 @@ def mark_attendance_for_specific_date(attendance_date):
         # Get all employees with checkins on this date
         employees_data = frappe.db.sql("""
             SELECT DISTINCT ec.employee
-            FROM `tabEmployee Checkin` ec
+            FROM tabEmployee Checkin ec
             WHERE DATE(ec.time) = %s
         """, (attendance_date,), as_dict=True)
 
@@ -290,7 +290,7 @@ def mark_attendance_from_all_checkins():
         # Get all distinct dates that have checkins
         dates_with_checkins = frappe.db.sql("""
             SELECT DISTINCT DATE(time) as attendance_date 
-            FROM `tabEmployee Checkin` 
+            FROM tabEmployee Checkin 
             ORDER BY attendance_date
         """, as_dict=True)
         

@@ -8,20 +8,13 @@ app_license = "mit"
 # Apps
 # ------------------
 
-
 scheduler_events = {
     "cron": {
-        "*/10 * * * *": [
-            "machine_integration.machine.fetch_logs.fetch_data"
+        "*/5 * * * *": [
+            "machine_integration.machine.fetch_logs.import_all_checkins_again"
         ]
     }
 }
-scheduler_events = {
-    "hourly": [
-        "machine_integration.biometric.attendance_logic.mark_attendance_from_checkins"
-    ]
-}
-
 # required_apps = []
 
 # Each item in the list will be shown as an app in the apps page
@@ -192,7 +185,7 @@ scheduler_events = {
 # 	"frappe.desk.doctype.event.event.get_events": "machine_integration.event.get_events"
 # }
 #
-# each overriding function accepts a `data` argument;
+# each overriding function accepts a data argument;
 # generated from the base implementation of the doctype dashboard,
 # along with any modifications made in other Frappe apps
 # override_doctype_dashboards = {
@@ -255,4 +248,3 @@ scheduler_events = {
 # default_log_clearing_doctypes = {
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
-
