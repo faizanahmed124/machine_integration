@@ -12,6 +12,9 @@ scheduler_events = {
     "cron": {
         "*/5 * * * *": [
             "machine_integration.machine.fetch_logs.import_all_checkins_again"
+        ],
+        "*/10 * * * *": [
+            "machine_integration.machine.zk_db_sync.sync_checkins_from_zk_db"
         ]
     }
 }
